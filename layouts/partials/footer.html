@@ -1,10 +1,11 @@
 <footer class="site-footer">
   <div class="wrap">
     <section class="footer-contact">
-      <p>{{ .Site.Params.org }}（{{ .Site.Params.orgEn }}）</p>
-      <p>邮箱：{{ .Site.Params.email }}　邮编：{{ .Site.Params.postalCode }}</p>
-      <p>地址：{{ .Site.Params.address }}</p>
-      <p class="copyright">版权所有：{{ .Site.Params.org }}</p>
+      <p class="copyright">© {{ now.Year }} {{ .Site.Title }}　保留所有权利</p>
+      <p class="site-stats">
+        本站总访问量 <span id="busuanzi_value_site_pv">—</span> 次　|　访客数 <span id="busuanzi_value_site_uv">—</span>
+      </p>
     </section>
   </div>
 </footer>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>

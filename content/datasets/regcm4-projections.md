@@ -3,7 +3,8 @@ title: "RegCM4 区域气候模式 21 世纪中国气候变化集合预估数据�
 date: 2025-12-11
 weight: 20
 slug: "regcm4-projections"
-description: "RegCM4 集合气候模式中国区域气候变化预估数据集"
+description: "RegCM4 区域气候模式 21 世纪中国气候变化集合预估数据集，覆盖 1980—2098 年，0.25° 格点资料，多全球模式驱动，RCP 情景。"
+metakeywords: "RegCM4, 区域气候模式, 气候变化预估, 高学杰, 格点资料, 气候资料, RCP情景, 气象数据"
 ---
 
 该数据集由国际理论物理中心 RegCM4 区域气候模式在 CORDEX 东亚区域运行得到，由多个 CMIP5 全球模式提供初始场和侧边界条件，覆盖历史时段与 RCP 排放情景下的未来时段。

@@ -1,18 +1,15 @@
 baseURL = "https://www.climatechange-data.cn/"
 locale = "zh-cn"
-title = "气候变化数据"
+title = "气候变化研究格点数据集"
 defaultContentLanguage = "zh-cn"
 enableRobotsTXT = true
 enableGitInfo = false
 disableKinds = ["taxonomy"]
 
 [params]
-  description = "气象与气候数据集介绍与共享"
-  org = "竺可桢-南森国际研究中心"
-  orgEn = "Nansen-Zhu International Research Centre"
-  email = "nzc_iap@mail.iap.ac.cn"
-  address = "北京市朝阳区德胜门外祁家豁子华严里 40 号 竺南中心"
-  postalCode = "100029"
+  description = "CN05、CN05.1 中国格点化气象观测资料与高分辨率气候数据集介绍，涵盖中国 2400 站逐日气温、降水、格点资料、气候资料与水文数据。"
+  keywords = "CN05, CN05.1, 高学杰, 气象数据, 中国2400站, 格点资料, 气候资料, 水文数据, 格点化观测, 逐日气温, 降水数据, 区域气候模式, RegCM4"
+  author = "气候变化研究格点数据集"
 
 [[menu.main]]
   name = "首页"
