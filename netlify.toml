@@ -1,0 +1,34 @@
+[build]
+  command = "hugo --gc --minify"
+  publish = "public"
+
+[build.environment]
+  HUGO_VERSION = "0.172.3"
+
+[context.deploy-preview]
+  command = "hugo --gc --minify -D"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# 旧站链接保留：把原页面的查询参数地址指向新的数据集页面
+[[redirects]]
+  from = "/content?cid=24&aid=999"
+  to = "/datasets/cn05/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/content?cid=24&aid=996"
+  to = "/datasets/regcm4-projections/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/content?cid=24&aid=997"
+  to = "/datasets/regcm4-bias-corrected/"
+  status = 301
+  force = true

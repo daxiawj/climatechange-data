@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="wrap content-wrap">
+  <nav class="breadcrumb">
+    <a href="{{ "/" | relURL }}">首页</a> /
+    {{ with .Parent }}<a href="{{ .RelPermalink }}">{{ .Title }}</a> /{{ end }}
+    <span>{{ .Title }}</span>
+  </nav>
+  <article class="article">
+    <h1 class="page-title">{{ .Title }}</h1>
+    <div class="article-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">发布于 {{ .Date.Format "2006 年 1 月 2 日" }}</time></div>
+    <div class="prose">{{ .Content }}</div>
+  </article>
+</div>
+{{ end }}

@@ -1,0 +1,30 @@
+baseURL = "https://www.climatechange-data.cn/"
+locale = "zh-cn"
+title = "气候变化数据"
+defaultContentLanguage = "zh-cn"
+enableRobotsTXT = true
+enableGitInfo = false
+disableKinds = ["taxonomy"]
+
+[params]
+  description = "气象与气候数据集介绍与共享"
+  org = "竺可桢-南森国际研究中心"
+  orgEn = "Nansen-Zhu International Research Centre"
+  email = "nzc_iap@mail.iap.ac.cn"
+  address = "北京市朝阳区德胜门外祁家豁子华严里 40 号 竺南中心"
+  postalCode = "100029"
+
+[[menu.main]]
+  name = "首页"
+  url = "/"
+  weight = 10
+
+[[menu.main]]
+  name = "数据资源"
+  url = "/datasets/"
+  weight = 20
+
+[[menu.main]]
+  name = "关于本站"
+  url = "/about/"
+  weight = 30

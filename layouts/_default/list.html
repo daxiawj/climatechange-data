@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="wrap content-wrap">
+  <nav class="breadcrumb"><a href="{{ "/" | relURL }}">首页</a> / <span>{{ .Title }}</span></nav>
+  <h1 class="page-title">{{ .Title }}</h1>
+  <div class="prose">{{ .Content }}</div>
+  <ul class="dataset-list">
+    {{ range .Pages.ByWeight }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <p>{{ .Description }}</p>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}
