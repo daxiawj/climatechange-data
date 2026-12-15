@@ -122,8 +122,9 @@ for fi in range(n_frames):
     src.seek(fi)
     rgb = np.array(src.convert("RGB"))
     R, G, B = rgb[..., 0].astype(int), rgb[..., 1].astype(int), rgb[..., 2].astype(int)
-    # 排除黑线与文字的“可用颜色像素”（含接近 0 值的白色/浅黄填充）
-    valid = rgb.sum(axis=2) > 300
+    # 有效色：真正的数据色——亮黄/橙（R≥245 且 R-B≥20）、深红（R≥195 且 G,B≤95）、纯白（≈0 值）。
+    # 省界/文字黑线的灰色或棕灰色抗锯齿过渡像素一律排除，由最近邻填充。
+    valid = ((R >= 245) & (R - B >= 20)) | ((R >= 195) & (G <= 95) & (B <= 95)) | (np.minimum(np.minimum(R, G), B) >= 250)
     idx = distance_transform_edt(~valid, return_distances=False, return_indices=True)
     filled = rgb[idx[0], idx[1]].astype(np.uint8)
 

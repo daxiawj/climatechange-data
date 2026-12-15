@@ -164,12 +164,28 @@ style = {
     "一般站": dict(color="#2c7fb8", size=8, edge="none", lw=0, label="一般站 Regional"),
 }
 
-x_min, y_min = to_lcc.transform(73, 17)
-x_max, y_max = to_lcc.transform(136, 54)
+# 主图范围：取省级多边形顶点（纬度≥17°）投影后的真实外包，
+# 避免 Lambert 投影下用经纬角点换算导致的裁切/留白
+_vx, _vy = [], []
+for _gs in land_geoms:
+    _polys = list(_gs.geoms) if _gs.geom_type == "MultiPolygon" else [_gs]
+    for _p in _polys:
+        _arr = np.asarray(_p.exterior.coords)
+        _m = _arr[:, 1] >= 17.0
+        if _m.any():
+            _vx.append(_arr[_m, 0]); _vy.append(_arr[_m, 1])
+_vlon = np.concatenate(_vx); _vlat = np.concatenate(_vy)
+_px, _py = to_lcc.transform(_vlon, _vlat)
+_gx0, _gx1, _gy0, _gy1 = _px.min(), _px.max(), _py.min(), _py.max()
+_gdx, _gdy = _gx1 - _gx0, _gy1 - _gy0
+x_min = _gx0 - 0.012 * _gdx
+x_max = _gx1 + 0.012 * _gdx + 0.13 * _gdx   # 东侧留海域放南海诸岛插图
+y_min = _gy0 - 0.012 * _gdy
+y_max = _gy1 + 0.012 * _gdy
 
 plt.rcParams["axes.unicode_minus"] = False
 fig = plt.figure(figsize=(15, 11), dpi=200, facecolor="#f5f8fa")
-ax = fig.add_axes([0.07, 0.10, 0.72, 0.80])
+ax = fig.add_axes([0.07, 0.085, 0.86, 0.75])
 ax.set_facecolor("#e6eef2")
 ax.imshow(terrain, extent=ext, origin="upper", interpolation="bilinear", zorder=1)
 
@@ -229,8 +245,8 @@ arrow = FancyArrowPatch((0.94, 0.88), (0.94, 0.94), transform=fig.transFigure,
 fig.add_artist(arrow)
 fig.text(0.94, 0.955, "N", fontproperties=fp_b, fontsize=12, ha="center", va="bottom", color="#1b3a5c")
 
-# ---------- 5. 南海诸岛插图：主图外侧右下，独立 axes，不遮挡主图 ----------
-axin = fig.add_axes([0.805, 0.13, 0.17, 0.32])
+# ---------- 5. 南海诸岛插图：主图框内右下角空白海域 ----------
+axin = ax.inset_axes([0.832, 0.015, 0.155, 0.315])
 axin.set_facecolor("#e6eef2")
 axin.imshow(terrain, extent=ext, origin="upper", interpolation="bilinear", zorder=1)
 axin.add_collection(PatchCollection(prov_patches, facecolor="#dfe8ea", edgecolor="#8c9aa5",
@@ -249,7 +265,7 @@ axin.set_aspect("equal", adjustable="box")
 axin.set_xticks([]); axin.set_yticks([])
 for spine in axin.spines.values():
     spine.set_edgecolor("#5d6d7e"); spine.set_linewidth(1.2)
-axin.set_title("南海诸岛", fontproperties=fp, fontsize=11, color="#1b3a5c", pad=4)
+axin.set_title("南海诸岛", fontproperties=fp, fontsize=10, color="#1b3a5c", pad=3)
 
 fig.text(0.07, 0.045,
          "底图：Natural Earth 地形晕渲（公有领域）　行政区划与境界线：2016 年省级行政区划数据　站点：CN05.1 台站信息",
