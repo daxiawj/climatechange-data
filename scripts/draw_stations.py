@@ -185,7 +185,7 @@ y_max = _gy1 + 0.012 * _gdy
 
 plt.rcParams["axes.unicode_minus"] = False
 fig = plt.figure(figsize=(15, 11), dpi=200, facecolor="#f5f8fa")
-ax = fig.add_axes([0.07, 0.085, 0.86, 0.75])
+ax = fig.add_axes([0.07, 0.105, 0.86, 0.73])
 ax.set_facecolor("#e6eef2")
 ax.imshow(terrain, extent=ext, origin="upper", interpolation="bilinear", zorder=1)
 
@@ -267,7 +267,7 @@ for spine in axin.spines.values():
     spine.set_edgecolor("#5d6d7e"); spine.set_linewidth(1.2)
 axin.set_title("南海诸岛", fontproperties=fp, fontsize=10, color="#1b3a5c", pad=3)
 
-fig.text(0.07, 0.045,
+fig.text(0.07, 0.012,
          "底图：Natural Earth 地形晕渲（公有领域）　行政区划与境界线：2016 年省级行政区划数据　站点：CN05.1 台站信息",
          fontproperties=fp, fontsize=8.5, color="#95a5a6", va="bottom")
 
