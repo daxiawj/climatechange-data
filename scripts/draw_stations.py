@@ -16,6 +16,7 @@ from matplotlib.font_manager import FontProperties
 from matplotlib.lines import Line2D
 from shapely.geometry import shape
 from shapely.ops import unary_union, transform as sh_transform
+from scipy.ndimage import binary_dilation, median_filter
 
 BASE = "D:/WorkSpace/2026/ClimateChangeData网站"
 TIF = r"C:/Users/lenovo/AppData/Local/Temp/ne_50m_sr/NE1_50M_SR_W/NE1_50M_SR_W.tif"
@@ -62,14 +63,17 @@ lo = np.percentile(lum[~sea], 3)
 hi = np.percentile(lum[~sea], 97)
 g = np.clip((lum - lo) / (hi - lo + 1e-6), 0, 1)
 
-# 浅绿灰地形（参考配色）：低地浅灰绿，高地青灰，保留清晰晕渲纹理
-land = np.zeros((*g.shape, 3), dtype=np.float32)
-land[..., 0] = 0.84 - 0.34 * g + 0.05 * g ** 3   # R
-land[..., 1] = 0.90 - 0.33 * g + 0.06 * g ** 3   # G 略高 -> 绿灰
-land[..., 2] = 0.86 - 0.30 * g + 0.06 * g ** 3   # B
+# 浅绿明亮地形（参考配色：阴影灰绿、平地浅薄荷绿、高光近白）
+g2 = np.clip((g - 0.5) * 1.35 + 0.52, 0, 1)
+S = np.array([0.45, 0.57, 0.52], dtype=np.float32)   # 阴影
+M = np.array([0.76, 0.87, 0.81], dtype=np.float32)   # 中间调
+H = np.array([0.97, 0.99, 0.98], dtype=np.float32)   # 高光
+land = np.zeros((*g2.shape, 3), dtype=np.float32)
+for k in range(3):
+    land[..., k] = np.interp(g2, [0.0, 0.52, 1.0], [S[k], M[k], H[k]])
 
 ocean = np.zeros_like(land)
-ocean[..., 0] = 0.76; ocean[..., 1] = 0.85; ocean[..., 2] = 0.89
+ocean[..., 0] = 0.77; ocean[..., 1] = 0.87; ocean[..., 2] = 0.92
 terrain = np.clip(np.where(sea[..., None], ocean, land), 0, 1)
 
 # 扇形数据区之外统一为背景色，消除投影梯形边角
@@ -112,27 +116,37 @@ for gs in land_geoms:
         pp = proj_geom(p)
         prov_patches.append(MplPolygon(np.array(pp.exterior.coords), closed=True))
 
-# 并集外边界（含海岸线 + 陆地国界）
+# 并集外边界（含海岸线 + 陆地国界）。大陆外边界是一条连续闭合环，
+# 必须按顶点是否临海拆成若干段，不能整环归类（否则海岸线会被当成国界）。
 outer = unary_union(land_geoms).boundary
 outer_segs = geom_segments(outer)
 
-# 判断某投影点邻域是否临海（用 sea 掩膜，栅格索引）
-def near_sea(x, y, rad=6):
-    c = int((x - dst_tr.c) / dst_tr.a)
-    r = int((y - dst_tr.f) / dst_tr.e)
-    r0, r1 = max(0, r - rad), min(sea.shape[0], r + rad + 1)
-    c0, c1 = max(0, c - rad), min(sea.shape[1], c + rad + 1)
-    if r0 >= r1 or c0 >= c1:
-        return False
-    return bool(sea[r0:r1, c0:c1].any())
+# 海掩膜膨胀 2 像素：顶点落在膨胀后的海区即视为海岸线
+sea_dil = binary_dilation(sea, iterations=2)
 
-# 分离海岸线与陆地国界：逐段在若干采样点上判断临海比例
+def split_ring(seg):
+    """把一条边界环按“顶点临海与否”拆分为海岸线段与陆界段。"""
+    xs, ys = seg[:, 0], seg[:, 1]
+    c = np.clip(((xs - dst_tr.c) / dst_tr.a).astype(int), 0, sea.shape[1] - 1)
+    r = np.clip(((ys - dst_tr.f) / dst_tr.e).astype(int), 0, sea.shape[0] - 1)
+    flag = sea_dil[r, c]
+    if len(flag) >= 9:
+        flag = median_filter(flag.astype(np.uint8), size=9, mode="nearest").astype(bool)
+    changes = np.where(np.diff(flag.astype(int)) != 0)[0] + 1
+    bounds = np.concatenate(([0], changes, [len(seg)]))
+    coast, border = [], []
+    for i in range(len(bounds) - 1):
+        a, b = bounds[i], bounds[i + 1]
+        sub = seg[a:min(b + 1, len(seg))]  # 带入切换顶点，保证线段连续
+        if len(sub) >= 2:
+            (coast if flag[a] else border).append(sub)
+    return coast, border
+
 coast_segs, land_border_segs = [], []
 for seg in outer_segs:
-    n = max(1, len(seg) // 8)
-    samples = seg[::max(1, len(seg) // n)][:8]
-    sea_ratio = np.mean([near_sea(x, y) for x, y in samples])
-    (coast_segs if sea_ratio > 0.5 else land_border_segs).append(seg)
+    c_segs, b_segs = split_ring(seg)
+    coast_segs.extend(c_segs)
+    land_border_segs.extend(b_segs)
 
 # 其他境界线（南海断续线等，完整保留）
 other_segs = []

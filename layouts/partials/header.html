@@ -1,4 +1,4 @@
-<header class="site-header">
+<header class="site-header{{ if .IsHome }} is-home{{ end }}">
   <div class="wrap header-inner">
     <a class="brand" href="{{ "/" | relURL }}">
       <span class="brand-text">
@@ -6,15 +6,22 @@
         <small>Gridded Climate Data</small>
       </span>
     </a>
+    {{ if not .IsHome }}
     <nav class="site-nav" aria-label="主导航">
       {{ range .Site.Menus.main }}
       <a href="{{ .URL | relURL }}"{{ if $.IsMenuCurrent "main" . }} class="active"{{ end }}>{{ .Name }}</a>
       {{ end }}
     </nav>
+    {{ end }}
   </div>
   {{ if .IsHome }}
   <div class="wrap header-tagline">
     <p>CN05 / CN05.1 格点化观测资料与区域气候数据集</p>
+    <nav class="site-nav" aria-label="主导航">
+      {{ range .Site.Menus.main }}
+      <a href="{{ .URL | relURL }}"{{ if $.IsMenuCurrent "main" . }} class="active"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+    </nav>
   </div>
   {{ end }}
 </header>
