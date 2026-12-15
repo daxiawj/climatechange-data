@@ -5,10 +5,16 @@
   <div class="prose">{{ .Content }}</div>
   <ul class="dataset-list">
     {{ range .Pages.ByWeight }}
-    <li>
-      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-      <p>{{ .Description }}</p>
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    {{ $item := . }}
+    <li class="dataset-item">
+      {{ with .Params.thumb }}
+      <a class="dataset-item-thumb" href="{{ $item.RelPermalink }}"><img src="{{ . | relURL }}" alt="{{ $item.Title }}"></a>
+      {{ end }}
+      <div class="dataset-item-body">
+        <h2><a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a></h2>
+        <p>{{ $item.Description }}</p>
+        <time datetime="{{ $item.Date.Format "2006-01-02" }}">发布于 {{ $item.Date.Format "2006 年 1 月 2 日" }}</time>
+      </div>
     </li>
     {{ end }}
   </ul>

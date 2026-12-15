@@ -22,34 +22,29 @@ a { color: var(--primary-light); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
 
-/* 顶部 */
-.site-header { background: var(--bg); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
-.header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 24px; }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.brand:hover { text-decoration: none; }
-.brand img { height: 44px; width: auto; object-fit: contain; }
-.brand-text { display: flex; flex-direction: column; line-height: 1.35; }
-.brand-text strong { font-size: 1.15rem; color: var(--primary); }
-.brand-text small { font-size: 0.7rem; color: var(--text-muted); }
-.site-nav { display: flex; gap: 28px; flex-wrap: wrap; }
-.site-nav a { color: var(--text); font-size: 0.95rem; padding: 8px 0; border-bottom: 2px solid transparent; }
-.site-nav a:hover, .site-nav a.active { color: var(--primary); border-bottom-color: var(--primary); text-decoration: none; }
-
-/* 首页横幅 */
-.hero {
+/* 顶部页眉（全站背景大图） */
+.site-header {
   position: relative;
   color: #fff;
-  padding: 92px 0 72px;
-  background: url("/images/climate-hero.webp") center 42% / cover no-repeat, #16324a;
+  background: url("/images/climate-hero.webp") center 38% / cover no-repeat, #16324a;
 }
-.hero::before {
+.site-header::before {
   content: "";
   position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(9, 28, 46, 0.82) 0%, rgba(9, 28, 46, 0.45) 46%, rgba(9, 28, 46, 0.08) 100%);
+  background: linear-gradient(180deg, rgba(6, 22, 38, 0.72) 0%, rgba(6, 22, 38, 0.30) 55%, rgba(6, 22, 38, 0.55) 100%);
 }
-.hero .wrap { position: relative; z-index: 1; }
-.hero h1 { margin: 0 0 14px; font-size: 2.7rem; font-weight: 600; letter-spacing: 0.02em; text-shadow: 0 2px 12px rgba(0,0,0,0.5); }
-.hero-lead { margin: 0; font-size: 1.15rem; opacity: 0.95; text-shadow: 0 1px 8px rgba(0,0,0,0.5); }
+.header-inner, .header-tagline { position: relative; z-index: 1; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 96px; gap: 24px; padding-top: 14px; }
+.brand { display: flex; align-items: center; text-decoration: none; }
+.brand:hover { text-decoration: none; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.3; }
+.brand-text strong { font-size: 1.3rem; color: #fff; font-weight: 700; text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
+.brand-text small { font-size: 0.72rem; color: rgba(255,255,255,0.8); letter-spacing: 0.03em; }
+.site-nav { display: flex; gap: 30px; flex-wrap: wrap; }
+.site-nav a { color: rgba(255,255,255,0.92); font-size: 0.98rem; padding: 8px 0; border-bottom: 2px solid transparent; text-shadow: 0 1px 6px rgba(0,0,0,0.5); }
+.site-nav a:hover, .site-nav a.active { color: #fff; border-bottom-color: rgba(255,255,255,0.9); text-decoration: none; }
+.header-tagline { padding-bottom: 52px; padding-top: 18px; }
+.header-tagline p { margin: 0; font-size: 1.1rem; color: rgba(255,255,255,0.95); text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
 
 /* 主体 */
 .content-wrap { padding-top: 40px; padding-bottom: 64px; min-height: 52vh; }
@@ -75,19 +70,29 @@ a:hover { text-decoration: underline; }
 /* 首页卡片 */
 .section-title { font-size: 1.4rem; color: var(--primary); margin: 48px 0 20px; font-weight: 600; }
 .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-.dataset-card { border: 1px solid var(--border); border-radius: 6px; padding: 24px; background: var(--bg); transition: box-shadow .2s, transform .2s; }
+.dataset-card { border: 1px solid var(--border); border-radius: 6px; padding: 0 0 20px; background: var(--bg); overflow: hidden; transition: box-shadow .2s, transform .2s; }
 .dataset-card:hover { box-shadow: 0 6px 18px rgba(27, 77, 117, 0.12); transform: translateY(-2px); }
-.dataset-card h3 { margin: 0 0 10px; font-size: 1.08rem; line-height: 1.5; }
+.card-thumb { display: block; width: 100%; height: 150px; overflow: hidden; background: var(--bg-soft); }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dataset-card h3 { margin: 16px 20px 8px; font-size: 1.08rem; line-height: 1.5; }
 .dataset-card h3 a { color: var(--primary); }
-.dataset-card p { margin: 0 0 14px; color: var(--text-muted); font-size: 0.92rem; }
-.card-meta { font-size: 0.8rem; color: #8a99a8; }
+.dataset-card p { margin: 0 20px 12px; color: var(--text-muted); font-size: 0.92rem; }
+.card-meta { margin: 0 20px; font-size: 0.8rem; color: #8a99a8; }
 
-/* 列表页 */
+/* 列表页：左图右文 */
 .dataset-list { list-style: none; padding: 0; margin: 28px 0 0; }
-.dataset-list li { border-bottom: 1px solid var(--border); padding: 20px 0; }
-.dataset-list li a { font-size: 1.1rem; color: var(--primary); font-weight: 600; }
-.dataset-list li p { margin: 6px 0; color: var(--text-muted); font-size: 0.92rem; }
-.dataset-list li time { font-size: 0.8rem; color: #8a99a8; }
+.dataset-item { display: flex; gap: 24px; border-bottom: 1px solid var(--border); padding: 22px 0; align-items: flex-start; }
+.dataset-item-thumb { flex: 0 0 240px; height: 150px; overflow: hidden; border-radius: 5px; background: var(--bg-soft); }
+.dataset-item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s; }
+.dataset-item-thumb:hover img { transform: scale(1.03); }
+.dataset-item-body h2 { margin: 0 0 10px; font-size: 1.2rem; line-height: 1.5; }
+.dataset-item-body h2 a { color: var(--primary); }
+.dataset-item-body p { margin: 0 0 12px; color: var(--text-muted); font-size: 0.94rem; }
+.dataset-item-body time { font-size: 0.8rem; color: #8a99a8; }
+@media (max-width: 768px) {
+  .dataset-item { flex-direction: column; gap: 14px; }
+  .dataset-item-thumb { flex: none; width: 100%; height: 180px; }
+}
 
 /* 页脚 */
 .site-footer { background: #16283a; color: #c8d6e3; padding: 32px 0 28px; margin-top: 48px; }
@@ -101,10 +106,10 @@ a:hover { text-decoration: underline; }
 }
 
 @media (max-width: 768px) {
-  .header-inner { flex-direction: column; align-items: flex-start; padding-top: 12px; padding-bottom: 12px; gap: 12px; }
+  .header-inner { flex-direction: column; align-items: flex-start; padding-top: 14px; gap: 12px; }
   .site-nav { gap: 18px; }
-  .hero { padding: 36px 0; }
-  .hero h1 { font-size: 1.7rem; }
+  .header-tagline { padding-bottom: 40px; }
+  .header-tagline p { font-size: 0.98rem; }
   .page-title { font-size: 1.45rem; }
   .prose h2 { font-size: 1.2rem; }
   .wrap { padding: 0 18px; }

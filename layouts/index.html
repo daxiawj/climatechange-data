@@ -1,16 +1,12 @@
 {{ define "main" }}
-<section class="hero">
-  <div class="wrap">
-    <h1>{{ .Site.Title }}</h1>
-    <p class="hero-lead">CN05 / CN05.1 格点化观测资料与区域气候数据集</p>
-  </div>
-</section>
 <div class="wrap content-wrap">
   <div class="prose">{{ .Content }}</div>
   <h2 class="section-title">收录的数据集</h2>
   <div class="card-grid">
     {{ range where .Site.RegularPages "Section" "datasets" }}
+    {{ $item := . }}
     <article class="dataset-card">
+      {{ with .Params.thumb }}<a class="card-thumb" href="{{ $item.RelPermalink }}"><img src="{{ . | relURL }}" alt="{{ $item.Title }}"></a>{{ end }}
       <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
       <p>{{ .Description }}</p>
       <div class="card-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></div>

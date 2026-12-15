@@ -3,6 +3,7 @@ title: "RegCM4 区域气候模式 21 世纪中国气候变化集合预估数据�
 date: 2025-12-11
 weight: 20
 slug: "regcm4-projections"
+thumb: "/images/regcm4-projections.jpeg"
 description: "RegCM4 区域气候模式 21 世纪中国气候变化集合预估数据集，覆盖 1980—2098 年，0.25° 格点资料，多全球模式驱动，RCP 情景。"
 metakeywords: "RegCM4, 区域气候模式, 气候变化预估, 高学杰, 格点资料, 气候资料, RCP情景, 气象数据"
 ---
